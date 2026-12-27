@@ -9,7 +9,7 @@ no I/O; applications choose where to send its output.
 
 == Run an example
 
-Install the latest Roc nightly. From the repository root:
+Install https://github.com/roc-lang/roc/releases/tag/0.1.0[Roc 0.1.0] and run this from the repository root.
 
 [source,sh]
 ----

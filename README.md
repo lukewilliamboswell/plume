@@ -20,7 +20,7 @@ Select a chart to open its runnable source.
 
 ## Try an example
 
-Use the current Roc nightly. From this checkout:
+With [Roc 0.1.0](https://github.com/roc-lang/roc/releases/tag/0.1.0) installed, run this from the repository root.
 
 ```sh
 roc examples/simple.roc > chart.html

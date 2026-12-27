@@ -12,8 +12,8 @@ Use the https://lukewilliamboswell.github.io/roc-automation/documentation.html#w
 
 == Development and validation
 
-Use the Blueprint release declared in `Blueprint.roc` and the latest Roc
-nightly as `roc` on `PATH`:
+Install the Blueprint release declared in `Blueprint.roc` and put Roc 0.1.0
+on `PATH` as `roc`. Run these commands from the repository root.
 
 [source,sh]
 ----
@@ -29,9 +29,10 @@ The documentation build includes the manual and generated API reference in
 branch deploys the same build to GitHub Pages.
 
 `Blueprint.lock` records the digest and length of each released utility and
-the fixed compiler used for repository scripts. The product compiler is
-supplied by the host and by CI. Checks use the dev backend. These are
-correctness checks, not performance measurements.
+the `roc-stable` compiler used for scripts. When upgrading Roc, update
+`Recipes.roc_release`, the script headers and the compiler versions in the
+release, documentation and screenshot workflows together. Run `blueprint update`
+and review the lockfile before committing it.
 
 `check` formats sources, runs package and consumer `expect` tests, and runs
 every example against `tests/spec.json`. Expected output changes are recorded
@@ -77,7 +78,14 @@ are `Release / Build and test the source` and
 by repository policy. Adding these workflow files does not configure GitHub
 branch rules or environment protection.
 
-The nightly workflow checks the latest published release, rather than the
-working tree. It requires a published examples archive that follows the
-shared release contract.
+The release compatibility workflow tests the latest published Plume examples
+with the latest versioned Roc release. This detects changes between stable
+releases without changing the compiler pinned for builds.
+
+The scheduled nightly workflow runs the latest published Plume examples
+archive with the latest Roc nightly. It runs independently of release checks.
+To investigate a failure, rerun the same release and nightly tags and compare
+with stable Roc. Check for upstream breaking changes and report suspected
+compiler bugs with a minimal reproducer.
+
 Local checks and dry runs do not establish hosted CI or publication success.

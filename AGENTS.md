@@ -28,8 +28,8 @@ Plume is a pure Roc package. Preserve the public guarantees documented in
   and untracked. Review allocation baseline changes with measured evidence.
   A check must never accept a new baseline or rewrite expected example output.
 - Follow the style guide linked from the manual and the SHA-pinned roc-automation
-  workflows. Package/apps use the current nightly; scripts keep the fixed
-  tooling compiler. Format each with its corresponding compiler.
+  workflows. Pin package, app and script tooling to the same stable Roc
+  release. Use nightly only to diagnose upstream compatibility changes.
 - Follow the editorial rule in `docs/contributing.adoc#documentation`.
   Keep runtime budgets, test counts and run-specific provenance in diagnostics.
 - For pure performance investigations, build Zig code with
