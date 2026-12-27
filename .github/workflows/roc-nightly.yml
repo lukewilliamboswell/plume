@@ -1,11 +1,12 @@
-name: Nightly compatibility
+name: Roc nightly
 
 on:
   schedule:
-    - cron: '17 13 * * *'
+    - cron: '47 13 * * *'
   workflow_dispatch:
     inputs:
       nightly-tag:
+        description: Exact nightly tag or leave empty for the latest nightly
         type: string
         default: ''
       release-tag:
@@ -19,8 +20,9 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: lukewilliamboswell/roc-automation/.github/workflows/nightly-compatibility.yml@dd30a5dd576973b6e224db70d96e3e12c96bcc95
+    uses: lukewilliamboswell/roc-automation/.github/workflows/release-compatibility.yml@5972e4b0211283afbe4dc159477dc81e0975ac76
     with:
-      nightly-tag: ${{ inputs.nightly-tag || '' }}
+      roc-version: ${{ inputs.nightly-tag || 'latest-nightly' }}
       release-tag: ${{ inputs.release-tag || '' }}
       runners: '["ubuntu-24.04"]'
+      report-issue: false
